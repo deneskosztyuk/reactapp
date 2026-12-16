@@ -23,7 +23,7 @@ const PROJECT_DATA: Project[] = [
       "Hardware and software system that simulates a satellite: environmental data collection, RF telemetry, and a desktop monitoring app.",
     technologies: ["C/C++", "ESP32", "RF", "Python", "Flask"],
     githubUrl:
-      "https://github.com/deneskosztyuk/DSPS_Guide-Deep-Space-Probe-Simulator/blob/main/README.md",
+      "https://github.com/deneskosztyuk/ESP32-TELEMETRY-PROBE-DASHBOARD/blob/main/README.md",
     sprite: satelliteSprite,
   },
   {
@@ -41,7 +41,7 @@ const PROJECT_DATA: Project[] = [
     description:
       "Neural network trained with reinforcement learning in Unity to navigate a 3D warehouse.",
     technologies: ["C#", "Unity", "TensorFlow"],
-    githubUrl: "https://github.com/deneskosztyuk/Warehouse-Navigation-Agent/blob/main/README.md",
+    githubUrl: "https://github.com/deneskosztyuk/Custom-NN-ML-Model/blob/main/README.md",
     sprite: forkliftSprite,
   },
 ];

@@ -6,7 +6,7 @@ import type { WorkExperience as WorkExperienceType } from "../types";
 const WORK_EXPERIENCES: WorkExperienceType[] = [
   {
     id: "jabil",
-    title: "Line Maintenance Engineer",
+    title: "Line Maintenance Technician",
     company: "Jabil Ltd.",
     period: "2014 – 2016",
     location: "Ukraine",
@@ -23,7 +23,7 @@ const WORK_EXPERIENCES: WorkExperienceType[] = [
     id: "freelance-projects",
     title: "Freelance software engineer",
     company: "Self-employed",
-    period: "2023 – 2024",
+    period: "2023 – 2025",
     location: "Remote",
     description:
       "Delivered custom web apps and software solutions for various clients.",
@@ -37,7 +37,7 @@ const WORK_EXPERIENCES: WorkExperienceType[] = [
   },
   {
     id: "invig",
-    title: "IoT Software Engineer",
+    title: "IIoT Software Engineer",
     company: "Invig AS",
     period: "2025 – Present",
     location: "Norway",
