@@ -29,7 +29,10 @@ export default function Navbar() {
           <ul className="flex gap-x-4 text-[16px] sm:gap-x-6">
             {SECTION_LINKS.map((link) => (
               <li key={link.href}>
-                <a href={link.href} className="text-silk">
+                <a
+                  href={link.href}
+                  className="relative text-silk no-underline after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-gold after:transition-[width] after:duration-200 after:ease-out hover:after:w-full focus-visible:after:w-full motion-reduce:after:transition-none"
+                >
                   {link.label}
                 </a>
               </li>

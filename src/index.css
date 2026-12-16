@@ -5,6 +5,11 @@
 @layer base {
   body {
     @apply bg-board font-sans text-[18px] leading-[1.6] text-silk;
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.08'/%3E%3C/svg%3E"),
+      linear-gradient(to bottom left, #020303, #181a1b 65%, #202324);
+    background-attachment: fixed;
+    text-shadow: 0 1px 3px rgb(0 0 0 / 0.65);
   }
 
   a {
@@ -38,19 +43,6 @@
 
 .no-scrollbar::-webkit-scrollbar {
   display: none;
-}
-
-@keyframes power-on {
-  from {
-    clip-path: inset(0 0 100% 0);
-  }
-  to {
-    clip-path: inset(0 0 0 0);
-  }
-}
-
-.board-power-on {
-  animation: power-on 480ms steps(8) both;
 }
 
 /* Project sprites: 4-frame sheets, cycled while the project is hovered or holds keyboard focus.

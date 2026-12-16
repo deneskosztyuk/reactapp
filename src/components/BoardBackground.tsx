@@ -1,74 +1,80 @@
 import { useEffect, useRef } from "react";
-import tile from "../assets/board-tile.png";
-import usePixelScale from "../lib/usePixelScale";
 import useReducedMotion from "../lib/useReducedMotion";
-import { parallaxOffset, TILE } from "../lib/parallax";
 
-const POWERED_ON_KEY = "board-powered-on";
-
-// First page view of a session gets the power-on reveal; storage errors count as already powered on.
-const shouldPowerOn = () => {
-  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
-  try {
-    if (sessionStorage.getItem(POWERED_ON_KEY) !== null) return false;
-    sessionStorage.setItem(POWERED_ON_KEY, "1");
-    return true;
-  } catch {
-    return false;
-  }
-};
-
-// Decided once per page load, not per render, so StrictMode double renders cannot consume it.
-const POWER_ON = typeof window !== "undefined" && shouldPowerOn();
+const FADE = "linear-gradient(#000 40%, transparent)";
+const GAP = 16;
+const RADIUS = 120;
+const PUSH = 10;
 
 export default function BoardBackground() {
-  const px = usePixelScale();
+  const ref = useRef<HTMLCanvasElement | null>(null);
   const reducedMotion = useReducedMotion();
-  const layerRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    const layer = layerRef.current;
-    if (!layer) return;
+    const canvas = ref.current;
+    const ctx = canvas?.getContext("2d");
+    if (!canvas || !ctx) return;
 
-    if (reducedMotion) {
-      layer.style.transform = "";
-      return;
-    }
+    let mx = -999;
+    let my = -999;
+    let frame = 0;
 
-    let frameId = 0;
-    const update = () => {
-      frameId = 0;
-      layer.style.transform = `translate3d(0, ${-parallaxOffset(window.scrollY, px)}px, 0)`;
+    const draw = () => {
+      frame = 0;
+      const dpr = window.devicePixelRatio || 1;
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      canvas.width = Math.round(w * dpr);
+      canvas.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      for (let y = GAP / 2; y < h; y += GAP) {
+        for (let x = GAP / 2; x < w; x += GAP) {
+          const dx = x - mx;
+          const dy = y - my;
+          const dist = Math.hypot(dx, dy);
+          const f = dist < RADIUS ? (1 - dist / RADIUS) ** 2 : 0;
+          const k = dist > 0 ? (f * PUSH) / dist : 0;
+          ctx.fillStyle = `rgb(${58 + 96 * f},${61 + 95 * f},${63 + 86 * f})`;
+          ctx.beginPath();
+          ctx.arc(x + dx * k, y + dy * k, 1, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
     };
-    const handleScroll = () => {
-      if (frameId === 0) frameId = requestAnimationFrame(update);
+
+    const schedule = () => {
+      if (frame === 0) frame = requestAnimationFrame(draw);
     };
 
-    update();
-    window.addEventListener("scroll", handleScroll, { passive: true });
+    const move = (e: PointerEvent) => {
+      const reach = canvas.clientHeight + RADIUS;
+      if (e.pageY > reach && my > reach) return;
+      mx = e.pageX;
+      my = e.pageY;
+      schedule();
+    };
+
+    const observer = new ResizeObserver(schedule);
+    observer.observe(canvas);
+
+    const interactive =
+      !reducedMotion && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+    if (interactive) window.addEventListener("pointermove", move, { passive: true });
 
     return () => {
-      window.removeEventListener("scroll", handleScroll);
-      cancelAnimationFrame(frameId);
+      observer.disconnect();
+      window.removeEventListener("pointermove", move);
+      cancelAnimationFrame(frame);
     };
-  }, [px, reducedMotion]);
+  }, [reducedMotion]);
 
   return (
-    <>
-      <div
-        ref={layerRef}
-        aria-hidden="true"
-        className={`pointer-events-none fixed left-0 right-0 top-0 ${POWER_ON ? "board-power-on" : ""}`}
-        style={{
-          zIndex: -1,
-          height: `calc(100vh + ${TILE * px}px)`,
-          backgroundImage: `url(${tile})`,
-          backgroundSize: `${TILE * px}px`,
-          imageRendering: "pixelated",
-        }}
-      />
-      {/* Darkening layer over the parallax traces, under the page content. */}
-      <div aria-hidden="true" className="pointer-events-none fixed inset-0 bg-black/40" style={{ zIndex: -1 }} />
-    </>
+    <canvas
+      ref={ref}
+      aria-hidden="true"
+      className="pointer-events-none absolute left-0 top-0 h-[28rem] w-full"
+      style={{ zIndex: -1, maskImage: FADE, WebkitMaskImage: FADE }}
+    />
   );
 }
