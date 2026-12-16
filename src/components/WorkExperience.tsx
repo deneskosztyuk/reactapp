@@ -37,7 +37,7 @@ const WORK_EXPERIENCES: WorkExperienceType[] = [
   },
   {
     id: "invig",
-    title: "IIoT Software Engineer",
+    title: "Software Developer (IIoT)",
     company: "Invig AS",
     period: "2025 – Present",
     location: "Norway",
