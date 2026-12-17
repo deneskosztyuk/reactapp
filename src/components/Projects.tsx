@@ -3,10 +3,20 @@ import robotSprite from "../assets/sprites/robot.png";
 import satelliteSprite from "../assets/sprites/satellite.png";
 import armSprite from "../assets/sprites/arm.png";
 import forkliftSprite from "../assets/sprites/forklift.png";
+import chipSprite from "../assets/sprites/chip.png";
 import usePixelScale from "../lib/usePixelScale";
 import type { Project } from "../types";
 
 const PROJECT_DATA: Project[] = [
+  {
+    id: "esp32-industrial-monitor",
+    title: "ESP32 industrial monitor",
+    description:
+      "FreeRTOS firmware on a dual-core ESP32: four tasks split across both cores share mutex-protected data, publish telemetry and anomaly alerts over MQTT, and take remote commands. Sensor values are simulated.",
+    technologies: ["C++", "ESP32", "FreeRTOS", "MQTT", "PlatformIO"],
+    githubUrl: "https://github.com/deneskosztyuk/esp32-industrial-iot/blob/main/README.md",
+    sprite: chipSprite,
+  },
   {
     id: "autonomous-robot",
     title: "Self-navigating robot",
