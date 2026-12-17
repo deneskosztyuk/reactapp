@@ -5,6 +5,7 @@ import WorkExperience from "./components/WorkExperience";
 import Skills from "./components/Skills";
 import Contact from "./components/Contact";
 import BoardBackground from "./components/BoardBackground";
+import PlanetLimb from "./components/PlanetLimb";
 import { SpeedInsights } from "@vercel/speed-insights/react";
 import { Analytics } from "@vercel/analytics/react";
 
@@ -12,6 +13,7 @@ export default function App() {
   return (
     <div className="mx-auto max-w-[60rem] px-6">
       <BoardBackground />
+      <PlanetLimb />
       <Navbar />
       <main className="space-y-16 md:space-y-24">
         <Hero />

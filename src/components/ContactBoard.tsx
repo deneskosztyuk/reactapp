@@ -275,7 +275,7 @@ export default function ContactBoard({ reducedMotion }: ContactBoardProps) {
         aria-hidden="true"
         data-running="false"
         className="block"
-        style={{ width: WIDTH * px, height: HEIGHT * px, imageRendering: "pixelated" }}
+        style={{ width: WIDTH * px, height: HEIGHT * px, imageRendering: "pixelated", filter: "drop-shadow(0 4px 10px rgb(0 0 0 / 0.55))" }}
       />
       {CHIPS.map(({ channel, href, label, hit }) => (
         <a

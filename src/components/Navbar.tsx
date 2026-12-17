@@ -31,7 +31,7 @@ export default function Navbar() {
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="relative text-silk no-underline after:absolute after:-bottom-1 after:left-0 after:h-px after:w-0 after:bg-gold after:transition-[width] after:duration-200 after:ease-out hover:after:w-full focus-visible:after:w-full motion-reduce:after:transition-none"
+                  className="relative inline-block py-1 text-silk no-underline after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:bg-gold after:transition-[width] after:duration-200 after:ease-out hover:after:w-full focus-visible:after:w-full motion-reduce:after:transition-none"
                 >
                   {link.label}
                 </a>

@@ -11,7 +11,7 @@ export default function Contact() {
       <div className="mt-8 flex justify-center">
         <ContactBoard reducedMotion={reducedMotion} />
       </div>
-      <p className="mt-4 text-center text-[15px] text-dim">Tap a chip to open the profile.</p>
+      <p className="mt-4 text-center text-[15px] text-silk/75">Tap a chip to open the profile.</p>
     </section>
   );
 }
