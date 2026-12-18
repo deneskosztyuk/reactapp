@@ -11,13 +11,12 @@ const WORK_EXPERIENCES: WorkExperienceType[] = [
     period: "2014 – 2016",
     location: "Ukraine",
     description:
-      "Performed hardware maintenance and calibration at a PCB manufacturing plant.",
+      "Maintained production line equipment at an electronics manufacturing plant.",
     achievements: [
-      "Increased production line efficiency by 15% through optimized schedules",
-      "Installed and calibrated more than 15 autonomous robotic machines",
-      "Trained 8 new technicians on RoHS & safety compliance",
+      "Kept conveyors, ovens, printers and feeders running by following repair procedures in the plant's maintenance software, swapping faulty parts and ordering replacements",
+      "Ran preventive maintenance and enforced energy lockout procedures, with zero incidents in two years",
     ],
-    technologies: ["PCB", "Circuit Production", "IoT", "Embedded Systems", "Robotics"],
+    technologies: ["Electronics manufacturing", "Preventive maintenance", "Lockout/tagout"],
   },
   {
     id: "freelance-projects",
